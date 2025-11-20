@@ -1,0 +1,19 @@
+{
+  "name": "open-riskarm",
+  "version": "1.0.0",
+  "scripts": {
+    "start:backend": "uv run run.py",
+    "start:frontend": "npm run dev --prefix frontend",
+    "start:tunnel": "cloudflared tunnel --url http://localhost:5173",
+    "dev": "concurrently --kill-others-on-fail \"npm:start:backend\" \"npm:start:frontend\"",
+    "dev-cf": "concurrently --kill-others-on-fail \"npm:start:backend\" \"npm:start:frontend\" \"sleep 5 && npm run start:tunnel\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "msw": {
+    "workerDirectory": [
+      "frontend/public"
+    ]
+  }
+}

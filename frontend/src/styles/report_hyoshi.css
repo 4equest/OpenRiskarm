@@ -1,0 +1,564 @@
+.header-icon-hyoshi {
+    width: 1131px;
+    position: relative;
+    height: 95px;
+}
+
+.not-url-hyoshi {
+    margin: 0;
+}
+
+.vuln-title-txt-hyoshi {
+    width: 100%;
+}
+
+.vuln-title-hyoshi {
+    position: absolute;
+    top: 0px;
+    left: calc(50% - 491px);
+    line-height: 55px;
+    display: flex;
+    align-items: center;
+    width: 982px;
+    height: 110px;
+    /*text-shadow: -1px -1px 5px #fff, 1px 1px 5px rgba(54, 63, 114, 0.5);*/
+}
+
+.vuln-title-wrapper-hyoshi {
+    width: 982px;
+    position: relative;
+    height: 110px;
+    text-align: center;
+    font-size: 48px;
+    color: #363f72;
+}
+
+.title-hyoshi {
+    align-self: stretch;
+    position: relative;
+    font-weight: bold; /* 文字を太くする */
+}
+
+.content1-hyoshi {
+    align-self: stretch;
+    position: relative;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+}
+
+.shindan-kikan-hyoshi {
+    width: 648px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.target-name-hyoshi {
+    width: 649px;
+    height: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.text-hyoshi {
+    flex: 1;
+    position: relative;
+    line-height: 130%;
+}
+
+.content2-hyoshi {
+    align-self: stretch;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 10px 12px;
+}
+
+.cell-hyoshi {
+    align-self: stretch;
+    width: 336px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell1-hyoshi {
+    align-self: stretch;
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.row-hyoshi {
+    align-self: stretch;
+    background: linear-gradient(90deg, #293056, #3e4784);
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.text2-hyoshi {
+    flex: 1;
+    position: relative;
+    line-height: 130%;
+    font-weight: 500;
+}
+
+.cell2-hyoshi {
+    align-self: stretch;
+    width: 336px;
+    background-color: rgba(255, 255, 255, 0);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell3-hyoshi {
+    align-self: stretch;
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.row1-hyoshi {
+    align-self: stretch;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    color: #000;
+}
+
+.sindantaisho-table-hyoshi {
+    align-self: stretch;
+    border-radius: 4px;
+    background-color: #fff;
+    border: 1px solid #5b5b5b;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    font-size: 24px;
+    color: #fff;
+}
+
+.xss-hyoshi {
+    margin-bottom: 0px;
+}
+
+.xss-sql-csrf-hyoshi {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    padding-left: 32px;
+}
+
+.jissi-koumoku-hyoshi {
+    width: 982px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.area-hyoshi {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0%;
+    right: 0%;
+    bottom: 0%;
+    left: 0%;
+    border-radius: 4px;
+}
+
+.text4-hyoshi {
+    line-height: 130%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    top: calc(50% - 14px);
+    left: calc(50% - 323.5px);
+    border-radius: 4px;
+}
+
+.vulnmatrixcell-hyoshi {
+    width: 982px;
+    position: relative;
+    height: 50px;
+    text-align: center;
+    font-size: 32px;
+    color: #fff;
+}
+
+.shinkoku-hyokakijyun-hyoshi {
+    width: 982px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.cell4-hyoshi {
+    align-self: stretch;
+    width: 150px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell6-hyoshi {
+    align-self: stretch;
+    width: 150px;
+    background-color: #f63d40;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell7-hyoshi {
+    align-self: stretch;
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    color: #000;
+}
+
+.row3-hyoshi {
+    align-self: stretch;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.cell8-hyoshi {
+    align-self: stretch;
+    width: 150px;
+    background-color: #f6653d;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell10-hyoshi {
+    align-self: stretch;
+    width: 150px;
+    background-color: #f6af3d;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell12-hyoshi {
+    align-self: stretch;
+    width: 150px;
+    background-color: #32d583;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell14-hyoshi {
+    align-self: stretch;
+    width: 150px;
+    background-color: #36bffa;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.hyokakijyun-table-in-hyoshi {
+    align-self: stretch;
+    border-radius: 4px;
+    background-color: #fff;
+    border: 1px solid #5b5b5b;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.hyokakijyun-table-hyoshi {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: center;
+    font-size: 24px;
+    color: #fff;
+}
+
+.cell16-hyoshi {
+    align-self: stretch;
+    width: 100px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell17-hyoshi {
+    align-self: stretch;
+    width: 125px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell21-hyoshi {
+    align-self: stretch;
+    width: 100px;
+    background-color: #293056;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell22-hyoshi {
+    align-self: stretch;
+    width: 125px;
+    background-color: #32d583;
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cell23-hyoshi {
+    align-self: stretch;
+    width: 125px;
+    background-color: rgba(255, 255, 255, 0);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    color: #f6af3d;
+}
+
+.cell24-hyoshi {
+    align-self: stretch;
+    width: 125px;
+    background-color: rgba(255, 255, 255, 0);
+    border-top: 1px solid #5b5b5b;
+    border-left: 1px solid #5b5b5b;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    color: #32d583;
+}
+
+.row9-hyoshi {
+    align-self: stretch;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.content-hyoshi {
+    width: 982px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.hyoshi-hyoshi {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    text-align: left;
+    font-size: 36px;
+    color: #000;
+    font-family: 'Yu Gothic';
+}
+
+/* 最大緊急度に合わせて色を変える */
+
+.colorize-risk[data-value="緊急"]{
+    background-color: #f63d40;
+}
+
+.colorize-risk[data-value="高"]{
+    background-color: #f6653d;
+}
+
+.colorize-risk[data-value="中"]{
+    background-color: #f6af3d;
+}
+
+.colorize-risk[data-value="低"]{
+    background-color: #32d583;
+}
+
+.colorize-risk[data-value="その他"]{
+    background-color: #36bffa;
+}
+
+.colorize-severity[value="重大"]{
+    color: #f63d40;
+}
+
+.colorize-severity[value="高"]{
+    color: #f6653d;
+}
+
+.colorize-severity[value="中"]{
+    color: #f6af3d;
+}
+
+.colorize-severity[value="低"]{
+    color: #32d583;
+}
+
+.colorize-severity[value="その他"]{
+    color: #36bffa;
+}
+
+.colorize-feasibility[value="高"]{
+    color: #f6653d;
+}
+
+.colorize-feasibility[value="中"]{
+    color: #f6af3d;
+}
+
+.colorize-feasibility[value="低"]{
+    color: #32d583;
+}
+
+.colorize-feasibility[value="不可"]{
+    color: #36bffa;
+}
+
+.finding-link {
+    color: inherit !important;
+    text-decoration: none;
+    border: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0mm;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        margin: 0;
+        padding: 0;
+    }
+
+    .hyoshi-hyoshi {
+        margin-top: 25px;
+        break-after: page;
+        display: grid;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        /* Chrome, Safari 6 – 15.3, Edge */
+        print-color-adjust: exact !important;
+        /* Firefox 97+, Safari 15.4+ */
+    }
+}

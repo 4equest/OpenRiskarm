@@ -1,0 +1,737 @@
+openapi: 3.0.0
+info:
+  title: Riskarm Backend API
+  version: 1.0.0
+  description: Riskarm Backend API Documentation
+
+servers:
+  - url: /api
+    description: バックエンドAPI
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    FindingTemplate:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: テンプレートID
+        title:
+          type: string
+          description: テンプレートのタイトル
+        severity:
+          type: string
+          description: 深刻度
+          enum: ["緊急", "高", "中", "低", "その他"]
+        feasibility:
+          type: string
+          description: 実現可能性
+          enum: ["容易", "中", "困難", "不可"]
+        severity_reason:
+          type: string
+          description: 深刻度の理由
+        feasibility_reason:
+          type: string
+          description: 実現可能性の理由
+        locations:
+          type: array
+          items:
+            type: string
+          description: 影響箇所
+        description:
+          type: string
+          description: 脆弱性の説明
+        reproduction_steps:
+          type: array
+          items:
+            type: string
+          description: 再現手順
+        solutions:
+          type: string
+          description: 対策
+        other_remarks:
+          type: string
+          description: その他の所見
+        references:
+          type: array
+          items:
+            type: string
+          description: 参考文献
+        not_found:
+          type: boolean
+          description: 発見されなかったかどうか
+    Domain:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ドメインID
+        name:
+          type: string
+          description: ドメイン名
+        description:
+          type: string
+          description: ドメインの説明
+        url:
+          type: string
+          format: url
+          description: ドメインのURL
+        start_date:
+          type: string
+          format: date
+          description: 調査開始日
+        end_date:
+          type: string
+          format: date
+          description: 調査終了日
+        survey_items:
+          type: array
+          items:
+            type: string
+          description: 調査項目
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+          description: ドメインに関連するFindingのリスト
+        deleted:
+          type: boolean
+          description: 論理削除フラグ
+        deleted_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 論理削除日時
+    Finding:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Finding ID
+        title:
+          type: string
+          description: Findingのタイトル
+        assigned_user_id:
+          type: integer
+          description: 担当ユーザーID
+        reviewer_user_id:
+          type: integer
+          nullable: true
+          description: レビュアーのユーザーID
+        status:
+          type: string
+          description: ステータス
+          enum: ["NOT_STARTED", "WIP", "COMPLETED", "REVIEWED"]
+        domain_id:
+          type: integer
+          description: 関連するドメインID
+        severity:
+          type: string
+          description: 深刻度
+          enum: ["緊急", "高", "中", "低", "その他"]
+        feasibility:
+          type: string
+          description: 実現可能性
+          enum: ["高", "中", "低", "不可"]
+        severity_reason:
+          type: string
+          description: 深刻度の理由
+        feasibility_reason:
+          type: string
+          description: 実現可能性の理由
+        description:
+          type: string
+          description: 脆弱性の説明
+        locations:
+          type: array
+          items:
+            type: object
+            properties:
+              method:
+                type: string
+              url:
+                type: string
+              parameter:
+                type: string
+          description: 影響箇所
+        reproduction_steps:
+          type: array
+          items:
+            type: string
+          description: 再現手順
+        solutions:
+          type: string
+          description: 対策
+        other_remarks:
+          type: string
+          description: その他の所見
+        references:
+          type: array
+          items:
+            type: string
+          description: 参考文献
+        not_found:
+          type: boolean
+          description: 発見されなかったかどうか
+        deleted:
+          type: boolean
+          description: 論理削除フラグ
+        deleted_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 論理削除日時
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ユーザーID
+        username:
+          type: string
+          description: ユーザー名
+        is_admin:
+          type: boolean
+          description: 管理者権限の有無
+    Setting:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 設定ID
+        report_title:
+          type: string
+          description: レポートタイトル
+        not_found_prefix:
+          type: string
+          description: 見つからなかった場合のプレフィックス
+        discord_webhook_url:
+          type: string
+          format: url
+          description: Discord Webhook URL
+
+paths:
+  /login:
+    post:
+      summary: ユーザーログイン
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ 'username', 'password' ]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: ログイン成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token: { type: string }
+                  user_id: { type: integer }
+                  is_admin: { type: boolean }
+  /logout:
+    post:
+      summary: ユーザーログアウト
+      security: [ { BearerAuth: [] } ]
+      responses:
+        '200': { description: 'ログアウト成功' }
+  /check_auth:
+    get:
+      summary: 認証状態の確認
+      security: [ { BearerAuth: [] } ]
+      responses:
+        '200': { description: 'トークンは有効' }
+  /upload_image:
+    post:
+      summary: 画像アップロード
+      security: [ { BearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '200':
+          description: アップロード成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url: { type: string }
+  /templates:
+    get:
+      summary: テンプレートリスト取得
+      security: [ { BearerAuth: [] } ]
+      responses:
+        '200':
+          description: テンプレートリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/FindingTemplate' }
+  /templates/add:
+    post:
+      summary: テンプレート追加
+      security: [ { BearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FindingTemplate' }
+      responses:
+        '201':
+          description: テンプレート追加成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FindingTemplate' }
+  /templates/{template_id}:
+    get:
+      summary: テンプレート詳細取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: template_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: テンプレート詳細
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FindingTemplate' }
+  /templates/{template_id}/json:
+    get:
+      summary: テンプレートJSONデータ取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: template_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: テンプレートJSONデータ
+          content:
+            application/json: { schema: { type: object } }
+  /templates/{template_id}/edit:
+    put:
+      summary: テンプレート編集
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: template_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/FindingTemplate' }
+      responses:
+        '200':
+          description: テンプレート編集成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FindingTemplate' }
+  /templates/{template_id}/delete:
+    delete:
+      summary: テンプレート削除
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: template_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200': { description: 'テンプレート削除成功' }
+  /templates/{template_id}/report-data:
+    get:
+      summary: テンプレートレポートデータ取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: template_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: テンプレートレポートデータ
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/FindingTemplate' }
+  /domains:
+    get:
+      summary: ドメインリスト取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: show_deleted, in: query, schema: { type: boolean } } ]
+      responses:
+        '200':
+          description: ドメインリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Domain' }
+  /domains/add:
+    post:
+      summary: ドメイン追加
+      security: [ { BearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json: { schema: { $ref: '#/components/schemas/Domain' } }
+      responses:
+        '201':
+          description: ドメイン追加成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Domain' }
+  /domains/bulk-add:
+    post:
+      summary: ドメイン一括追加
+      security: [ { BearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                csv_data: { type: string }
+      responses:
+        '201':
+          description: ドメイン一括追加成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Domain' }
+  /domains/{domain_id}:
+    get:
+      summary: ドメイン詳細取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: ドメイン詳細
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Domain' }
+  /domains/{domain_id}/edit:
+    put:
+      summary: ドメイン編集
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json: { schema: { $ref: '#/components/schemas/Domain' } }
+      responses:
+        '200':
+          description: ドメイン編集成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Domain' }
+  /domains/{domain_id}/findings:
+    get:
+      summary: ドメインのFindingリスト取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: Findingリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Finding' }
+    post:
+      summary: ドメインにFindingを追加
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Finding' }
+      responses:
+        '201':
+          description: Finding追加成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /domains/{domain_id}/delete:
+    delete:
+      summary: ドメイン論理削除
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200': { description: 'ドメイン論理削除成功' }
+  /domains/{domain_id}/restore:
+    put:
+      summary: ドメイン復元
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200': { description: 'ドメイン復元成功' }
+  /findings:
+    get:
+      summary: Findingリスト取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: show_deleted, in: query, schema: { type: boolean } } ]
+      responses:
+        '200':
+          description: Findingリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Finding' }
+  /findings/{finding_id}:
+    get:
+      summary: Finding詳細取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: Finding詳細
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /findings/{finding_id}/progress:
+    put:
+      summary: Findingの進捗更新
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action: { type: string, enum: ['next', 'prev'] }
+      responses:
+        '200':
+          description: 進捗更新成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /findings/{finding_id}/edit:
+    put:
+      summary: Finding編集
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Finding' }
+      responses:
+        '200':
+          description: Finding編集成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /findings/{finding_id}/delete:
+    delete:
+      summary: Finding論理削除
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200': { description: 'Finding論理削除成功' }
+  /findings/{finding_id}/restore:
+    put:
+      summary: Finding復元
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200': { description: 'Finding復元成功' }
+  /findings/{finding_id}/assign:
+    put:
+      summary: Findingの担当者割り当て
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id: { type: integer }
+      responses:
+        '200':
+          description: 担当者割り当て成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /findings/{finding_id}/assign_reviewer:
+    put:
+      summary: Findingのレビュアー割り当て
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id: { type: integer, nullable: true }
+      responses:
+        '200':
+          description: レビュアー割り当て成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /findings/{finding_id}/report-data:
+    get:
+      summary: Findingレポートデータ取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: Findingレポートデータ
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Finding' }
+  /admin/users:
+    get:
+      summary: ユーザーリスト取得 (管理者)
+      security: [ { BearerAuth: [] } ]
+      responses:
+        '200':
+          description: ユーザーリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/User' }
+  /admin/users/create:
+    post:
+      summary: ユーザー作成 (管理者)
+      security: [ { BearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                password: { type: string }
+                is_admin: { type: boolean }
+      responses:
+        '201':
+          description: ユーザー作成成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+  /admin/users/{user_id}/delete:
+    delete:
+      summary: ユーザー削除 (管理者)
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: user_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200': { description: 'ユーザー削除成功' }
+  /admin/settings:
+    get:
+      summary: 設定取得 (管理者)
+      security: [ { BearerAuth: [] } ]
+      responses:
+        '200':
+          description: 設定情報
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Setting' }
+    put:
+      summary: 設定更新 (管理者)
+      security: [ { BearerAuth: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Setting' }
+      responses:
+        '200':
+          description: 設定更新成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Setting' }
+  /users:
+    get:
+      summary: 全ユーザーリスト取得
+      security: [ { BearerAuth: [] } ]
+      responses:
+        '200':
+          description: ユーザーリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/User' }
+  /users/{user_id}:
+    get:
+      summary: ユーザー詳細取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: user_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: ユーザー詳細
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+  /users/{user_id}/findings:
+    get:
+      summary: ユーザーのFindingリスト取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: user_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: Findingリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Finding' }
+  /users/{user_id}/reviews:
+    get:
+      summary: ユーザーのレビューFindingリスト取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: user_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: レビューFindingリスト
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Finding' }
+  /reports/domain/{domain_id}:
+    get:
+      summary: ドメインレポートデータ取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: domain_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: ドメインレポートデータ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  domain: { $ref: '#/components/schemas/Domain' }
+                  findings: { type: array, items: { $ref: '#/components/schemas/Finding' } }
+                  settings: { $ref: '#/components/schemas/Setting' }
+  /reports/finding/{finding_id}:
+    get:
+      summary: Findingレポートデータ取得
+      security: [ { BearerAuth: [] } ]
+      parameters: [ { name: finding_id, in: path, required: true, schema: { type: integer } } ]
+      responses:
+        '200':
+          description: Findingレポートデータ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  finding: { $ref: '#/components/schemas/Finding' }
+                  settings: { $ref: '#/components/schemas/Setting' }

@@ -1,0 +1,49 @@
+[project]
+name = "open-riskarm"
+version = "0.1.0"
+description = "Comprehensive vulnerability assessment management and automated report generation tool"
+authors = [
+    { name = "4equest" },
+    { name = "darallium" },
+    { name = "occidentalis" },
+]
+dependencies = [
+    "Flask==2.3.3",
+    "Flask-SQLAlchemy==3.1.1",
+    "SQLAlchemy==2.0.23",
+    "Flask-Login==0.6.3",
+    "Werkzeug==3.0.1",
+    "python-dotenv==1.0.0",
+    "alembic==1.13.1",
+    "psycopg2-binary==2.9.9",
+    "Flask-CORS",
+    "Flask-JWT-Extended",
+    "Flask-Migrate==4.0.7",
+    "requests==2.32.3",
+    "google-generativeai",
+    "pydantic",
+    "playwright",
+]
+readme = "README.md"
+requires-python = "~=3.9"
+
+[project.scripts]
+seed = "seed:main"
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.5",
+    "pytest",
+    "pytest-flask",
+    "pytest-cov",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

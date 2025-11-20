@@ -1,0 +1,7 @@
+@import './styles/report_hyoshi.css';
+@import './styles/report.css';
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
